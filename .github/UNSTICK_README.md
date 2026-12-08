@@ -22,10 +22,10 @@ be a git merge of `main` plus `git push` with `RELEASE_TOKEN`.
 | Item | Result |
 |---|---|
 | Open Dependabot PRs | **#37** (`wit-bindgen` 0.63.0→0.64.0, `cargo-major` group). CI green; auto-merge skipped because the workflow excludes `cargo-major`. Squash-merged with `RELEASE_TOKEN`. |
-| Main CI / Auto Tag / Release | Auto Tag cut **v0.2.15** (wit-bindgen) then **v0.2.16** (transitive lock refresh); Release published both to npm (OIDC + provenance). |
+| Main CI / Auto Tag / Release | Auto Tag cut **v0.2.15** (wit-bindgen) then **v0.2.16** (transitive lock refresh). npm briefly lagged on **0.2.16**; retag failed because cached `wasm-bindgen` made `cargo install` exit 101. Cut **v0.2.17** (new lock hash → cold cache); Release published **0.2.15–0.2.17** (OIDC + provenance). |
 | Transitive `Cargo.lock` refresh | Dependabot does not open PRs for transitive-only bumps. `cargo update` moved `block-buffer` 0.12.1→0.12.2, `ctutils` 0.4.8→0.4.9, `getrandom` 0.4.3→0.4.4, `memchr` 2.8.3→2.8.4, `pin-project-lite` 0.2.18→0.2.19, `r-efi` 6.0.0→7.2.0, `serde_json` 1.0.154→1.0.157. Native lib tests passed. Pushed to `main`; Auto Tag cut **v0.2.16**. |
 
-PR #26 (`feat/npm-component`) is still open and **BEHIND**/`BLOCKED`: required checks need workflow approval after `github-actions[bot]` branch updates (unsticker cannot approve/rerun). Feature PR, not a Dependabot blocker. Failed Release runs for tags **v0.2.5** and **v0.2.6** are unchanged (rerun is still 403).
+PR #26 (`feat/npm-component`) is still open and **BEHIND**/`BLOCKED`: required checks need workflow approval after `github-actions[bot]` branch updates (unsticker cannot approve/rerun). Feature PR, not a Dependabot blocker. Failed Release runs for tags **v0.2.5** and **v0.2.6** are unchanged (rerun is still 403). Release install step should use `cargo install --force` (or skip if binary exists) so warm caches do not brick tag republishes.
 
 ## Still blocked (owner apply)
 
