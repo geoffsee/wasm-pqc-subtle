@@ -1,4 +1,4 @@
-# Unstick status (2026-12-15)
+# Unstick status (2026-12-21)
 
 Weekly unsticker PAT (`RELEASE_TOKEN`) can push **non-workflow** commits to
 `main` (ruleset bypass), squash-merge a green PR, and **create** issues, but
@@ -21,9 +21,11 @@ be a git merge of `main` plus `git push` with `RELEASE_TOKEN`.
 
 | Item | Result |
 |---|---|
-| Open Dependabot PRs | **#38** (`ml-dsa` 0.1.2→0.1.3, `ml-kem` 0.3.4→0.3.7, `cargo-minor-and-patch`). CI green but **BEHIND** `#39`; auto-merge blocked by strict status checks. Merged `main` into the Dependabot branch with `RELEASE_TOKEN` (rebase comment/API update-branch still 403). Auto-merge squash-landed after Test/CodeQL went green. |
+| 2026-12-21: Dependabot PRs | **#40** (`github/codeql-action` 4.39.6→4.39.7) auto-merged green. Workflow-only change, so no release needed; `main` push CI skipped (`GITHUB_TOKEN` merge). Cargo Dependabot run opened no PR. |
+| 2026-12-21: Transitive `Cargo.lock` refresh | `block-buffer` 0.12.2→0.12.3, `keccak` 0.2.3→0.2.4, `libc` 0.2.191→0.2.192. fmt, native tests, and wasm32-unknown-unknown / wasm32-wasip2 release builds passed. Pushed to `main` to trigger Auto Tag. |
+| 2026-12-15: Open Dependabot PRs | **#38** (`ml-dsa` 0.1.2→0.1.3, `ml-kem` 0.3.4→0.3.7, `cargo-minor-and-patch`). CI green but **BEHIND** `#39`; auto-merge blocked by strict status checks. Merged `main` into the Dependabot branch with `RELEASE_TOKEN` (rebase comment/API update-branch still 403). Auto-merge squash-landed after Test/CodeQL went green. |
 | Auto Tag after Dependabot merge | Still **does not fire**: Dependabot auto-merge uses `GITHUB_TOKEN` on `pull_request`, so the resulting `main` push skips Auto Tag / Test / CodeQL. |
-| Transitive `Cargo.lock` refresh | `cargo update` moved `ml-kem` 0.3.7→0.3.8, `wit-bindgen` 0.64.0→0.64.1 (+ core/rust/macro), `autocfg` 1.5.1→1.5.2, `cpufeatures` 0.3.1→0.3.2, `hybrid-array` 0.4.15→0.4.16, `indexmap` 2.14.2→2.15.0, `keccak` 0.2.2→0.2.3, `serde`/`serde_core`/`serde_derive` 1.0.229→1.0.230. Native lib tests passed. Pushed to `main`; Auto Tag cut **v0.2.18**; Release published npm **0.2.18** (OIDC + provenance). |
+| 2026-12-15: Transitive `Cargo.lock` refresh | `cargo update` moved `ml-kem` 0.3.7→0.3.8, `wit-bindgen` 0.64.0→0.64.1 (+ core/rust/macro), `autocfg` 1.5.1→1.5.2, `cpufeatures` 0.3.1→0.3.2, `hybrid-array` 0.4.15→0.4.16, `indexmap` 2.14.2→2.15.0, `keccak` 0.2.2→0.2.3, `serde`/`serde_core`/`serde_derive` 1.0.229→1.0.230. Native lib tests passed. Pushed to `main`; Auto Tag cut **v0.2.18**; Release published npm **0.2.18** (OIDC + provenance). |
 | Scheduled CodeQL on `main` | Run [49397814643](https://github.com/geoffsee/wasm-pqc-subtle/actions/runs/49397814643) failed on SARIF upload (`malformed request` from GitHub). Analysis itself succeeded; `gh run rerun` is still 403. Fresh push / release commit CodeQL on tip is green. |
 
 PR #26 (`feat/npm-component`) is still open and **BEHIND**/`BLOCKED`: required checks need workflow approval after `github-actions[bot]` branch updates (unsticker cannot approve/rerun). Feature PR, not a Dependabot blocker. Failed Release runs for tags **v0.2.5** and **v0.2.6** are unchanged (rerun is still 403).
